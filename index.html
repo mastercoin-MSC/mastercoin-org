@@ -14,16 +14,16 @@
   <meta property="og:description" content="Founded 2013 on Bitcoin. Omni v0.12.0.1 consensus parity, zero-dependency Rust tooling, unified msc1 addresses, Plonky3 STARKs, and protocol-level custody safety." />
   <meta property="og:image" content="https://mastercoin.org/logo-256.png" />
   <meta name="twitter:card" content="summary" />
-  <link rel="apple-touch-icon" href="./logo-256.png?v=20261230" />
-  <link rel="icon" href="./favicon.svg?v=20261230" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css?v=20261230" />
+  <link rel="apple-touch-icon" href="/logo-256.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css?v=20261230b" />
 </head>
 <body>
   <header class="nav-wrap">
     <div class="container">
       <nav class="nav" aria-label="Primary navigation">
         <a class="brand" href="#top">
-          <span class="brand-mark"><img src="./logo.svg?v=20261230" alt="Mastercoin emblem" width="34" height="34" /></span>
+          <span class="brand-mark"><img src="/logo.svg" alt="Mastercoin emblem" width="34" height="34" /></span>
           <span>Mastercoin</span>
         </a>
 
@@ -192,6 +192,47 @@
               1:1 in-kind <code>mBTC</code> and 120%-bonded oracle-quorum <code>mUSD</code> with deterministic pro-rata solvency rules, paired with pair-agnostic atomic swaps across BTC, MSC, XMR, EVM, Solana, and Lightning.
             </p>
             <div class="pillar-foot">FEATURE_PEGGED (22) · mastercoin-peg-oracle · mastercoin-swap</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="private-btc">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Private + Quantum-Safe BTC</p>
+          <h2>Private, post-quantum Bitcoin in three steps — no softfork required.</h2>
+          <p class="section-lede">
+            Users never grind for everyday transfers. Mastercoin verifies hash-only post-quantum proofs natively on L2 while Bitcoin L1 stays untouched underneath.
+          </p>
+        </div>
+
+        <div class="pillars" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <article class="pillar">
+            <span class="pillar-num">STEP 01 · PEG IN</span>
+            <h3>Lock BTC into a PQ-Hardened Vault</h3>
+            <p>
+              Lock native BTC on Bitcoin L1 in a QSB-hardened / BitVM vault to mint 1:1 in-kind <code>mBTC</code> on the Mastercoin layer — no custodian, no Bitcoin softfork.
+            </p>
+            <div class="pillar-foot">Bitcoin L1 settlement · QSB + BitVM vault</div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-num">STEP 02 · SHIELD &amp; TRANSACT</span>
+            <h3>Move <code>mBTC</code> Privately with Zero Grinding</h3>
+            <p>
+              Shield <code>mBTC</code> into the Plonky3 STARK pool. Every transfer hides sender, receiver, and amount with hash-only post-quantum security and millisecond verification — zero GPU grinding per send.
+            </p>
+            <div class="pillar-foot">Plonky3 STARKs · Zero trusted setup · Instant PQ verify</div>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-num">STEP 03 · PEG OUT</span>
+            <h3>Unshield Back to Native Bitcoin Anytime</h3>
+            <p>
+              Exit back to native Bitcoin L1 whenever you choose. QSB grinding is only needed on rare L1 vault settlements until Bitcoin adds native post-quantum opcodes.
+            </p>
+            <div class="pillar-foot">Non-custodial exit · Omni L1 untouched underneath</div>
           </article>
         </div>
       </div>
@@ -392,7 +433,7 @@
     <div class="container footer-grid">
       <div>
         <div class="brand" class="footer-brand">
-          <span class="brand-mark"><img src="./logo.svg?v=20261230" alt="Mastercoin emblem" width="30" height="30" /></span>
+          <span class="brand-mark"><img src="/logo.svg" alt="Mastercoin emblem" width="30" height="30" /></span>
           <span>Mastercoin</span>
         </div>
         <p class="footer-copy">
@@ -426,6 +467,6 @@
     </div>
   </footer>
 
-    <script src="./app.js?v=20261230" defer></script>
+    <script src="/app.js?v=20261230b" defer></script>
 </body>
 </html>
