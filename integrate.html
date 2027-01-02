@@ -6,12 +6,13 @@
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#005b99" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://signet-api.mastercoin.org; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <script src="/theme-init.js"></script>
   <title>Integrate Mastercoin in 5 Minutes — Exchanges, Wallets &amp; Explorers</title>
   <meta name="description" content="Enterprise integration guide for Mastercoin Core and Omni Layer v0.12.0.1: verified consensus checkpoint, RPCs, zero-dep Rust indexer, and Signet API." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css?v=20270102c" />
+  <link rel="stylesheet" href="/integrate.css" />
   <link rel="canonical" href="https://mastercoin.org/integrate.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mastercoin" />
@@ -82,16 +83,206 @@
   </header>
 
   <main>
-    <section class="block">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Exchanges · Wallets · Explorers</p>
+        <h1>Integrate Mastercoin / Omni L1 in 5 Minutes</h1>
+        <p class="page-hero-lede">
+          <code>mastercoind</code> preserves 100% Omni Core <code>v0.12.0.1</code> mainnet consensus and keeps all <code>omni_*</code> JSON-RPCs compatible, while adding a zero-dependency Rust indexer and Signet verification API.
+        </p>
+        <div class="integrate-hero-meta">
+          <span class="integrate-meta-pill">Checkpoint #982029</span>
+          <span class="integrate-meta-pill">Omni v0.12.0.1 Parity</span>
+          <span class="integrate-meta-pill">Std-Only Rust CLI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block builder-section" id="builder" aria-labelledby="builder-heading">
       <div class="container">
         <div class="section-head">
-          <p class="kicker">Exchanges · Wallets · Explorers</p>
-          <h1>Integrate Mastercoin / Omni L1 in 5 Minutes</h1>
+          <p class="kicker">Interactive Command Generator · Shell-Safe Allowlist</p>
+          <h2 id="builder-heading">Omni RPC &amp; Rust Tooling Builder</h2>
           <p class="section-lede">
-            <code>mastercoind</code> preserves 100% Omni Core <code>v0.12.0.1</code> mainnet consensus and keeps all <code>omni_*</code> JSON-RPCs compatible, while adding a zero-dependency Rust indexer and Signet verification API.
+            Generate copy-ready <code>curl</code> and CLI commands for <code>mastercoind</code>, <code>mastercoin-indexer</code>, <code>mastercoin-tx</code>, and the public Signet API. Every interpolated value is strictly validated against shell metacharacters, credentials, and out-of-range bounds.
           </p>
         </div>
 
+        <div class="builder-shell">
+          <div class="builder-tabs" role="tablist" aria-label="Integration tooling mode">
+            <button type="button" class="builder-tab" id="tab-rpc" role="tab" aria-selected="true" aria-controls="builder-panel" data-mode="rpc">
+              <span class="builder-tab-label">Exchange (JSON-RPC)</span>
+              <span class="builder-tab-sub">mastercoind curl</span>
+            </button>
+            <button type="button" class="builder-tab" id="tab-indexer" role="tab" aria-selected="false" aria-controls="builder-panel" tabindex="-1" data-mode="indexer">
+              <span class="builder-tab-label">Rust Indexer</span>
+              <span class="builder-tab-sub">mastercoin-indexer</span>
+            </button>
+            <button type="button" class="builder-tab" id="tab-tx" role="tab" aria-selected="false" aria-controls="builder-panel" tabindex="-1" data-mode="tx">
+              <span class="builder-tab-label">Offline Builder</span>
+              <span class="builder-tab-sub">mastercoin-tx</span>
+            </button>
+            <button type="button" class="builder-tab" id="tab-signet" role="tab" aria-selected="false" aria-controls="builder-panel" tabindex="-1" data-mode="signet">
+              <span class="builder-tab-label">Signet REST API</span>
+              <span class="builder-tab-sub">signet-api</span>
+            </button>
+          </div>
+
+          <div class="builder-body" id="builder-panel" role="tabpanel" aria-labelledby="tab-rpc">
+            <div class="builder-controls">
+              <div class="builder-field">
+                <div class="builder-label-row">
+                  <label for="inp-property-id">Property ID</label>
+                  <span class="builder-hint">u32: 1..4294967295</span>
+                </div>
+                <input id="inp-property-id" class="builder-input" type="text" inputmode="numeric" value="1" autocomplete="off" spellcheck="false" aria-describedby="err-property-id" />
+                <div class="preset-row" role="group" aria-label="Property ID presets">
+                  <button type="button" class="preset-pill" data-property-preset="1" aria-pressed="true">1 (MSC)</button>
+                  <button type="button" class="preset-pill" data-property-preset="31" aria-pressed="false">31 (USDT)</button>
+                  <button type="button" class="preset-pill" data-property-preset="2147483651" aria-pressed="false">2147483651 (Signet mUSD)</button>
+                </div>
+                <p id="err-property-id" class="builder-field-error is-hidden" role="alert"></p>
+              </div>
+
+              <div class="builder-field">
+                <div class="builder-label-row">
+                  <label for="inp-address">Address</label>
+                  <span class="builder-hint">tb1 / bc1 / 1 / 3 / m / smsc1</span>
+                </div>
+                <input id="inp-address" class="builder-input" type="text" value="tb1p3uygclnky8qzu8rwvghts5525fg3y8areer5sc6h90l2e3zhjcnqpd86cu" placeholder="tb1q... or 1... or 3... or smsc1..." autocomplete="off" spellcheck="false" aria-describedby="err-address" />
+                <p id="err-address" class="builder-field-error is-hidden" role="alert"></p>
+              </div>
+
+              <div class="builder-field-row">
+                <div class="builder-field">
+                  <div class="builder-label-row">
+                    <label for="inp-amount">Amount</label>
+                    <span class="builder-hint" id="amount-willets-hint">10000000000 willets</span>
+                  </div>
+                  <input id="inp-amount" class="builder-input" type="text" inputmode="decimal" value="100.0" placeholder="100.0" autocomplete="off" spellcheck="false" aria-describedby="err-amount" />
+                  <p id="err-amount" class="builder-field-error is-hidden" role="alert"></p>
+                </div>
+
+                <div class="builder-field is-hidden" id="field-network">
+                  <div class="builder-label-row">
+                    <label for="inp-network">Indexer Network</label>
+                    <span class="builder-hint">--network</span>
+                  </div>
+                  <select id="inp-network" class="builder-select">
+                    <option value="mainnet" selected>mainnet</option>
+                    <option value="testnet">testnet</option>
+                    <option value="regtest">regtest</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="builder-field" id="field-rpc-url">
+                <div class="builder-label-row">
+                  <label for="inp-rpc-url">RPC URL</label>
+                  <span class="builder-hint">http:// or https:// (no credentials)</span>
+                </div>
+                <input id="inp-rpc-url" class="builder-input" type="text" value="http://127.0.0.1:8332" placeholder="http://127.0.0.1:8332" autocomplete="off" spellcheck="false" aria-describedby="err-rpc-url" />
+                <p id="err-rpc-url" class="builder-field-error is-hidden" role="alert"></p>
+              </div>
+
+              <div class="builder-field">
+                <div class="builder-label-row">
+                  <label for="inp-txid">Txid (optional)</label>
+                  <span class="builder-hint">64 hex chars (defaults to verified Signet tx)</span>
+                </div>
+                <input id="inp-txid" class="builder-input" type="text" value="" placeholder="4f804166bffa4b7b5471fb5ce5733f43a91fd9579dfaecaaee3eba181302813e" autocomplete="off" spellcheck="false" aria-describedby="err-txid" />
+                <p id="err-txid" class="builder-field-error is-hidden" role="alert"></p>
+              </div>
+
+              <div class="builder-reset-row">
+                <span class="builder-safe-note">Strict shell-safe validation active</span>
+                <button type="button" class="builder-reset-btn" id="btn-builder-reset">Reset defaults</button>
+              </div>
+            </div>
+
+            <div class="builder-output-col">
+              <div id="builder-alert" class="builder-alert is-hidden" role="alert" aria-live="polite"></div>
+
+              <div class="builder-code-shell">
+                <div class="builder-code-bar">
+                  <div class="builder-code-meta">
+                    <span class="builder-code-title" id="builder-code-title">mastercoind JSON-RPC (Exchange)</span>
+                    <span class="builder-code-sub" id="builder-code-sub">omni_getbalance · omni_gettransaction · omni_listblocktransactions · omni_createpayload_simplesend</span>
+                  </div>
+                  <button type="button" class="builder-copy-btn" id="btn-copy-cmd" aria-label="Copy generated command">Copy Command</button>
+                </div>
+                <div class="builder-code-wrap code-wrap">
+                  <pre class="builder-pre"><code id="builder-output"></code></pre>
+                </div>
+                <div class="builder-code-note" id="builder-code-note">
+                  Drop-in Omni Core v0.12.0.1 JSON-RPC compatibility. Every user-supplied value is strictly allowlist-validated before interpolation.
+                </div>
+              </div>
+
+              <div class="probe-card" id="signet-probe-card">
+                <div class="probe-head">
+                  <div class="probe-title-wrap">
+                    <h3 class="probe-title">Live Signet API Quick-Probe</h3>
+                    <span class="probe-endpoint">GET https://signet-api.mastercoin.org/summary (click only — zero auto-fetch)</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-signet-probe">Probe Signet API</button>
+                </div>
+                <div class="probe-metrics">
+                  <div class="probe-stat">
+                    <span class="probe-stat-label">Tip Height</span>
+                    <span class="probe-stat-val" id="probe-tip">—</span>
+                  </div>
+                  <div class="probe-stat">
+                    <span class="probe-stat-label">Mastercoin Core</span>
+                    <span class="probe-stat-val" id="probe-sync">—</span>
+                  </div>
+                  <div class="probe-stat">
+                    <span class="probe-stat-label">Shielded Transfers</span>
+                    <span class="probe-stat-val" id="probe-shielded">—</span>
+                  </div>
+                </div>
+                <p class="probe-status" id="probe-status" aria-live="polite">Click &ldquo;Probe Signet API&rdquo; to inspect live Signet verifier telemetry and raw JSON.</p>
+                <div class="probe-json-wrap code-wrap is-hidden" id="probe-json-wrap">
+                  <pre class="probe-json"><code id="probe-json"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="classc-callout" id="classc-callout" aria-label="Class C recipient output safety warning">
+            <div class="classc-copy">
+              <span class="classc-badge">Critical Class C Rule · omnicored Consensus</span>
+              <h3>Never Place BTC Change After the Recipient Output</h3>
+              <p>
+                <code>omnicored</code> selects the <strong>highest-<code>vout</code></strong> spendable output as the Class C recipient reference and explicitly skips <code>ExodusAddress</code> (<code>1EXoDusjGwvnjZUyKkxZ4UHEf77z6A5S4P</code> / <code>mpexoDuSkGGqvqrkrjiFng38QPkJQVFyqv</code>). Putting BTC change last silently misroutes tokens back to your change address.
+              </p>
+              <p class="classc-exodus-alert is-hidden" id="classc-exodus-alert" role="alert">
+                Warning: You entered an ExodusAddress in the Address field above. omnicored skips ExodusAddress when picking the Class C recipient reference.
+              </p>
+              <div class="classc-links">
+                <a class="underline-link" href="/lab.html">Test in Protocol Wire Lab →</a>
+                <a class="underline-link" href="/docs/mastercoin-spec.html">Read Class C Spec →</a>
+              </div>
+            </div>
+            <div class="classc-sim">
+              <div class="classc-toggle" role="group" aria-label="Class C output ordering example">
+                <button type="button" class="classc-toggle-btn" id="btn-vout-safe" aria-pressed="true">Safe order (Recipient last)</button>
+                <button type="button" class="classc-toggle-btn classc-toggle-btn-bad" id="btn-vout-unsafe" aria-pressed="false">Unsafe (Change last)</button>
+              </div>
+              <ul class="vout-list" id="classc-vout-list">
+                <li class="vout-row"><span>vout[0]</span><span>OP_RETURN (Class C payload)</span></li>
+                <li class="vout-row"><span>vout[1]</span><span>BTC Change (sender)</span></li>
+                <li class="vout-row vout-row-winner"><span>vout[2]</span><span>Recipient ← tokens delivered</span></li>
+              </ul>
+              <p class="vout-verdict" id="classc-vout-verdict">Safe: highest spendable vout is vout[2] (recipient).</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reference">
+      <div class="container">
         <div class="pillars pillars-280">
           <article class="pillar">
             <span class="pillar-num">01 · VERIFIED MAINNET CHECKPOINT</span>
@@ -204,5 +395,6 @@ cargo build --release --manifest-path rust/Cargo.toml \
   </footer>
   <script src="/updates/theme.js?v=20270102c"></script>
   <script src="/ux.js?v=20270102c"></script>
+  <script src="/integrate.js"></script>
 </body>
 </html>

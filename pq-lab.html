@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#005b99" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <script src="/theme-init.js"></script>
+  <title>Post-Quantum Lab — PQSB-SegWit &amp; WOTS+-SHA256 — Mastercoin</title>
+  <meta name="description" content="Client-side Mastercoin post-quantum security lab: PQSB-SegWit Gate 2 security and Bitcoin P2WSH policy simulator (#65 / block #981,797) plus a real WebCrypto WOTS+-SHA256 signer, verifier, and leaf-reuse forgery sandbox." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css?v=20270102e" />
+  <link rel="stylesheet" href="/pq-lab.css?v=20270102a" />
+  <link rel="canonical" href="https://mastercoin.org/pq-lab.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mastercoin" />
+  <meta property="og:title" content="Post-Quantum Lab — PQSB-SegWit &amp; WOTS+-SHA256 — Mastercoin" />
+  <meta property="og:description" content="Explore PQSB-SegWit Gate 2 math, Bitcoin Core P2WSH policy budgets, and a live browser WOTS+-SHA256 signer, verifier, and leaf-reuse exploit sandbox." />
+  <meta property="og:url" content="https://mastercoin.org/pq-lab.html" />
+  <meta property="og:image" content="https://mastercoin.org/og/default.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Post-Quantum Lab — PQSB-SegWit &amp; WOTS+-SHA256 — Mastercoin" />
+  <meta name="twitter:description" content="Explore PQSB-SegWit Gate 2 math, Bitcoin Core P2WSH policy budgets, and a live browser WOTS+-SHA256 signer, verifier, and leaf-reuse exploit sandbox." />
+  <meta name="twitter:image" content="https://mastercoin.org/og/default.png" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="container">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark"><img src="/logo.svg" alt="Mastercoin emblem" width="32" height="32" /></span>
+          <span>Mastercoin</span>
+        </a>
+        <div class="nav-links">
+          <a href="/docs/">Docs</a>
+          <a href="/updates/">Updates</a>
+          <a href="/download.html">Download</a>
+          <a href="/security.html">Security</a>
+          <a href="/contribute.html">Contribute</a>
+          <a href="https://signet.mastercoin.org/">Signet</a>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="btn-theme" aria-label="Switch color theme" title="Switch color theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15.2 3.2A8.8 8.8 0 1 0 20.8 15 7 7 0 0 1 15.2 3.2z"></path>
+            </svg>
+          </button>
+          <a class="btn btn-primary btn-wallet-nav" href="https://wallet.mastercoin.org/">Open Wallet</a>
+          <button type="button" class="icon-btn menu-toggle" id="btn-menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="/">Overview</a>
+      <a href="/docs/">Docs &amp; Specs</a>
+      <a href="/updates/">Updates</a>
+      <a href="/download.html">Download</a>
+      <a href="/security.html">Security &amp; PGP</a>
+      <a href="/integrate.html">Integrate</a>
+      <a href="/contribute.html">Contribute</a>
+      <a href="/contributors.html">Hall of Contributors</a>
+      <a href="/status.html">Live Status</a>
+      <a href="/lab.html">Wire &amp; msc1 Lab</a>
+      <a href="/vault-sim.html">Vault Simulator</a>
+      <a href="/swarm.html">Swarm Heartbeat &amp; QA</a>
+      <a href="/pq-lab.html" aria-current="page">Post-Quantum Lab</a>
+      <span class="mobile-drawer-sep">Apps &amp; Live Networks</span>
+      <a href="https://wallet.mastercoin.org/">Web Wallet →</a>
+      <a href="https://faucet.mastercoin.org/">Signet Faucet →</a>
+      <a href="https://signet.mastercoin.org/">Signet Verifier →</a>
+      <a href="https://records-demo.mastercoin.org/">Record Vault Demo →</a>
+    </div>
+  </header>
+
+  <main class="pq-main">
+    <section class="block">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Offline-First · Zero Network Calls · Parity with mastercoin-pqsb &amp; mastercoin-wire</p>
+          <h1>Post-Quantum Security Lab</h1>
+          <p class="section-lede">
+            Inspect the exact Gate 2 security math and Bitcoin Core P2WSH policy budgets behind <code>PQSB-SegWit</code> (#65 / mainnet block <code>#981,797</code>), then generate keys, sign, verify, tamper, and execute a real leaf-reuse forgery in-browser using <code>WOTS+-SHA256</code> via WebCrypto.
+          </p>
+          <div class="pq-hero-meta">
+            <span class="pq-pill-tag">N=105 · h=8 · c=3 pins</span>
+            <span class="pq-pill-tag">Mainnet #981,797 (bits80)</span>
+            <span class="pq-pill-tag">WOTS+ w=16 · len=67 (2,144 B)</span>
+            <span class="pq-pill-tag">MCQR v1 · 38 B AnyData</span>
+          </div>
+          <nav class="pq-cross-nav" aria-label="Interactive lab navigation">
+            <a class="pq-nav-chip" href="#exhibit-pqsb">1 · PQSB-SegWit Simulator</a>
+            <a class="pq-nav-chip" href="#exhibit-wots">2 · WOTS+-SHA256 Sandbox</a>
+            <a class="pq-nav-chip pq-nav-chip-muted" href="/lab.html">Wire &amp; msc1 Lab →</a>
+            <a class="pq-nav-chip pq-nav-chip-muted" href="/vault-sim.html">Vault Simulator →</a>
+            <a class="pq-nav-chip pq-nav-chip-muted" href="/swarm.html">Swarm &amp; 2-Min QA →</a>
+            <a class="pq-nav-chip pq-nav-chip-muted" href="/contributors/awards/2027-001-alexis/">Award 2027-001 →</a>
+          </nav>
+        </div>
+
+        <div class="pq-stack" id="pq-lab-app">
+          <!-- EXHIBIT 1: PQSB-SegWit Gate 2 Security & Bitcoin Policy Simulator -->
+          <section class="pq-card" id="exhibit-pqsb" aria-labelledby="pqsb-heading">
+            <div class="pq-card-head">
+              <div>
+                <p class="pq-eyebrow">Exhibit 1 · Issue #65 · Confirmed Mainnet Block #981,797</p>
+                <h2 id="pqsb-heading"><code>PQSB-SegWit</code> Gate 2 Security &amp; Bitcoin Policy Simulator</h2>
+              </div>
+              <a class="pq-ext-pill" href="https://mempool.space/tx/4164f23ff822136509cba0c4b0dd5d541c2c3d2040d6a549eb1d19ccff3db27a" target="_blank" rel="noopener noreferrer">Mainnet tx 4164f23f…db27a ↗</a>
+            </div>
+
+            <div class="pq-controls-grid">
+              <div class="pq-control-box">
+                <span class="pq-label">Security Profile (published table)</span>
+                <div class="pq-btn-group" role="group" aria-label="PQSB-SegWit security profile">
+                  <button type="button" class="pq-seg-btn" data-pqsb-profile="bits80" aria-pressed="true">bits80</button>
+                  <button type="button" class="pq-seg-btn" data-pqsb-profile="bits88" aria-pressed="false">bits88</button>
+                  <button type="button" class="pq-seg-btn" data-pqsb-profile="bits95" aria-pressed="false">bits95</button>
+                  <button type="button" class="pq-seg-btn" data-pqsb-profile="bits96" aria-pressed="false">bits96</button>
+                </div>
+                <p class="pq-control-hint">Clicking a profile loads its published half-width <code>L = q &gt;&gt; shift</code> and release multiplicity <code>μ</code>.</p>
+              </div>
+
+              <div class="pq-control-box">
+                <span class="pq-label">Permutation Multiplicity Audit (<code>μ</code>)</span>
+                <div class="pq-btn-group" role="group" aria-label="Permutation multiplicity">
+                  <button type="button" class="pq-seg-btn" data-pqsb-mu="1" aria-pressed="true">μ = 1 (pinned audit)</button>
+                  <button type="button" class="pq-seg-btn" data-pqsb-mu="2" aria-pressed="false">μ ≤ 2 (fast option)</button>
+                </div>
+                <p class="pq-control-hint">At fixed <code>L</code>, allowing <code>μ ≤ 2</code> raises <code>α = μ·pʰ</code> by 1 bit and cuts owner grinding via <code>p_tot = 0.3719</code>.</p>
+              </div>
+
+              <div class="pq-control-box pq-control-wide">
+                <div class="pq-slider-head">
+                  <label class="pq-label" for="pqsb-hashrate">Attacker Hashpower (log scale · 100 GH/s GPU rig → 1 EH/s pool)</label>
+                  <strong class="pq-readout" id="pqsb-hashrate-label">1.00 PH/s</strong>
+                </div>
+                <input type="range" id="pqsb-hashrate" class="pq-range" min="11" max="18" step="0.05" value="15" aria-label="Attacker hashpower exponent from 10^11 to 10^18 hashes per second" />
+                <div class="pq-preset-row" aria-label="Attacker hashpower presets">
+                  <button type="button" class="pq-mini-btn" data-hr-exp="11">100 GH/s (GPU rig)</button>
+                  <button type="button" class="pq-mini-btn" data-hr-exp="12">1 TH/s (10 GPUs)</button>
+                  <button type="button" class="pq-mini-btn" data-hr-exp="14">100 TH/s (ASIC)</button>
+                  <button type="button" class="pq-mini-btn" data-hr-exp="15">1 PH/s (Farm)</button>
+                  <button type="button" class="pq-mini-btn" data-hr-exp="18">1 EH/s (Pool)</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="pqsb-banner" class="pq-banner is-warn" role="status" aria-live="polite"></div>
+
+            <div class="pq-kv-grid" id="pqsb-metrics">
+              <div class="pq-kv">
+                <span class="pq-kv-k">At-Rest Margin (HASH160, N=105)</span>
+                <strong class="pq-kv-v" id="pqsb-at-rest">153.29 bits</strong>
+                <span class="pq-kv-sub" id="pqsb-at-rest-sub">Grover bound ~76.6 sequential query-bits</span>
+              </div>
+              <div class="pq-kv">
+                <span class="pq-kv-k">In-Flight Forgery Bound (α = μ·pʰ)</span>
+                <strong class="pq-kv-v" id="pqsb-inflight">80.00 bits</strong>
+                <span class="pq-kv-sub" id="pqsb-inflight-sub">p = 2⁻¹⁰ / pos · Grover ~40 query-bits</span>
+              </div>
+              <div class="pq-kv">
+                <span class="pq-kv-k">Expected Owner Trials (1 / θ)</span>
+                <strong class="pq-kv-v" id="pqsb-owner-trials">2^28.69</strong>
+                <span class="pq-kv-sub" id="pqsb-owner-sub">Published target: 2^28.73 (Δ = -0.04 bits)</span>
+              </div>
+              <div class="pq-kv">
+                <span class="pq-kv-k">Pin Filter &amp; Selection Factor</span>
+                <strong class="pq-kv-v" id="pqsb-selection">2^51.31</strong>
+                <span class="pq-kv-sub" id="pqsb-selection-sub">p_tot = 0.2490 · unpinned μ=8! loses 15.30 bits</span>
+              </div>
+              <div class="pq-kv">
+                <span class="pq-kv-k">Expected Forgery Time (2× SHA256d/trial)</span>
+                <strong class="pq-kv-v" id="pqsb-attack-time">—</strong>
+                <span class="pq-kv-sub" id="pqsb-attack-pblock">1-block (10 min) success prob: —</span>
+              </div>
+              <div class="pq-kv">
+                <span class="pq-kv-k">Mining-Equivalent Cost (log₂ hashes/blk = 79.04)</span>
+                <strong class="pq-kv-v" id="pqsb-attack-blocks">—</strong>
+                <span class="pq-kv-sub" id="pqsb-attack-subsidy">—</span>
+              </div>
+            </div>
+
+            <div class="pq-canvas-card">
+              <div class="pq-subhead">
+                <h3>Bitcoin Core P2WSH Policy Compliance &amp; Log₂ Work Comparison</h3>
+                <span class="pq-mono-note">Standard relay rules · zero soft fork · no OP_CAT</span>
+              </div>
+              <canvas id="pqsb-policy-canvas" class="pq-canvas pq-canvas-policy" width="960" height="410" aria-label="PQSB-SegWit Bitcoin Core P2WSH policy compliance bars and log2 attack work comparison chart"></canvas>
+              <div class="pq-vb-strip">
+                <div class="pq-vb-item"><span>Native P2WSH spend</span><strong>1,139 vB</strong></div>
+                <div class="pq-vb-item"><span>+ P2SH wrapper scriptSig</span><strong>+35 vB</strong></div>
+                <div class="pq-vb-item"><span>+ Omni OP_RETURN (32 B)</span><strong>+43 vB</strong></div>
+                <div class="pq-vb-item pq-vb-total"><span>Prototype spend total</span><strong>1,217 vB (~2,799 sat @ 2.3 sat/vB)</strong></div>
+              </div>
+              <p class="pq-footnote">
+                Honest baseline: the confirmed mainnet block <code>#981,797</code> BTC-only <code>bits80</code> spend (<code>4,708 WU</code>, <code>45</code> total witness items incl. the <code>2,526 B</code> script, <code>0</code> <code>OP_RETURN</code>) proves standard relay works today with ~80-bit classical in-flight resistance (~40 Grover query-bits) and <code>153.29</code> bits at rest. Config A QSB remains Mastercoin's higher-assurance treasury line.
+              </p>
+            </div>
+          </section>
+
+          <!-- EXHIBIT 2: Live Browser WOTS+-SHA256 Signer, Verifier & Leaf-Reuse Exploit Sandbox -->
+          <section class="pq-card" id="exhibit-wots" aria-labelledby="wots-heading">
+            <div class="pq-card-head">
+              <div>
+                <p class="pq-eyebrow">Exhibit 2 · Real WebCrypto SHA-256 · Parity with mastercoin-wire/src/pq_hash.rs</p>
+                <h2 id="wots-heading">Live <code>WOTS+-SHA256</code> Signer, Verifier &amp; Leaf-Reuse Exploit Sandbox</h2>
+              </div>
+              <span class="pq-pill-tag">w=16 · n=32 B · len=67 (64+3)</span>
+            </div>
+
+            <div class="pq-wots-top">
+              <div class="pq-control-box">
+                <div class="pq-slider-head">
+                  <span class="pq-label">Active One-Time Leaf Keypair</span>
+                  <span class="pq-state-chip" id="wots-latch-badge">Latch: unused</span>
+                </div>
+                <div class="pq-key-row">
+                  <code class="pq-key-fpr" id="wots-pk-fpr">Generating keypair…</code>
+                  <button type="button" class="pq-mini-btn" id="wots-keygen">Generate Fresh Keypair</button>
+                </div>
+                <p class="pq-control-hint">Domains: <code>SecretKey:v1</code> · <code>Chain:v1</code> · <code>PublicKey:v1</code> · Signature size: <code>2,144 B</code> (<code>67 × 32 B</code>)</p>
+              </div>
+
+              <div class="pq-control-box">
+                <label class="pq-label" for="wots-msg">Message 1 (signed once by this leaf)</label>
+                <input type="text" id="wots-msg" class="pq-input" value="Claim MCQR v1 recovery on Bitcoin #982651" spellcheck="false" autocomplete="off" />
+                <div class="pq-preset-row" aria-label="Quick message presets">
+                  <button type="button" class="pq-mini-btn" data-wots-preset="Claim MCQR v1 recovery on Bitcoin #982651">MCQR #982651</button>
+                  <button type="button" class="pq-mini-btn" data-wots-preset="Authorize vault rotation to backup root">Vault rotation</button>
+                  <button type="button" class="pq-mini-btn" data-wots-preset="Signet smsc1 rehearsal leaf check #751">Signet #751</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pq-action-bar">
+              <button type="button" class="btn btn-primary" id="wots-sign">Sign (1-Time Leaf)</button>
+              <button type="button" class="pq-action-btn" id="wots-verify" disabled>Verify Signature</button>
+              <button type="button" class="pq-action-btn pq-btn-warn" id="wots-tamper" disabled>Tamper 1 Bit</button>
+              <label class="pq-inline-select" for="wots-tamper-mode">
+                <span>Flip:</span>
+                <select id="wots-tamper-mode" class="pq-select-compact">
+                  <option value="sig">Signature byte</option>
+                  <option value="msg">Message digest</option>
+                </select>
+              </label>
+              <button type="button" class="pq-action-btn pq-btn-danger" id="wots-reuse" disabled>Simulate Forbidden 2nd Signature (Leaf-Reuse Exploit)</button>
+            </div>
+
+            <div class="pq-msg2-wrap">
+              <label class="pq-label" for="wots-msg2">Message 2 for Unsafe Leaf-Reuse Simulation (distinct message signed on the same leaf)</label>
+              <input type="text" id="wots-msg2" class="pq-input" value="Authorize vault rotation to backup root" spellcheck="false" autocomplete="off" />
+            </div>
+
+            <div id="wots-status" class="pq-banner is-info" role="status" aria-live="polite"></div>
+
+            <div class="pq-canvas-card">
+              <div class="pq-subhead">
+                <h3>67-Chain Winternitz Depth Matrix (64 Message Nibbles + 3 Checksum Nibbles)</h3>
+                <div class="pq-legend" aria-hidden="true">
+                  <span class="pq-dot dot-secret">Unrevealed (0..d)</span>
+                  <span class="pq-dot dot-verify">Verify steps (d..15)</span>
+                  <span class="pq-dot dot-sig1">d₁ / Sig 1</span>
+                  <span class="pq-dot dot-sig2">d₂ / Sig 2</span>
+                  <span class="pq-dot dot-min">min(d₁, d₂)</span>
+                  <span class="pq-dot dot-forged">Forged d₃</span>
+                  <span class="pq-dot dot-bad">Mismatch</span>
+                </div>
+              </div>
+              <canvas id="wots-matrix-canvas" class="pq-canvas pq-canvas-wots" width="960" height="310" aria-label="67-chain WOTS+-SHA256 depth matrix showing revealed signature depths, remaining verification steps, tampered mismatches, and leaf-reuse forgery floor"></canvas>
+              <div id="wots-chain-inspect" class="pq-inspect-bar">Hover or tap any chain column (0–63 message nibbles, 64–66 checksum nibbles) to inspect its exact depth and verification steps.</div>
+            </div>
+
+            <div class="pq-forge-card" id="wots-forge-card" hidden>
+              <div class="pq-forge-head">
+                <strong>Real Forgery Proof — Zero Access to <code>sk_seed</code></strong>
+                <span class="pq-state-chip is-bad" id="wots-forge-verify-badge">Verified against PK</span>
+              </div>
+              <p class="pq-forge-honesty">
+                <strong>Exact label:</strong> <code>forged digest₃</code> below is a <em>constructed 32-byte target digest vector</em> (not a UTF-8 preimage message). Every single one of its 67 base-16 digits — all 64 message nibbles <strong>and</strong> all 3 big-endian checksum nibbles — satisfies <code>d₃[i] ≥ min(d₁[i], d₂[i])</code>, so the attacker hashes <em>strictly forward</em> from <code>(sig₁, sig₂)</code> without touching <code>sk_seed</code>. <code>wotsVerify(pk, forgedDigest₃, forgedSig₃)</code> genuinely returns <strong>PASS</strong>.
+              </p>
+              <div class="pq-kv-grid">
+                <div class="pq-kv">
+                  <span class="pq-kv-k">Compromised Envelope Summary</span>
+                  <strong class="pq-kv-v" id="wots-forge-stats">—</strong>
+                  <span class="pq-kv-sub" id="wots-forge-prob">—</span>
+                </div>
+                <div class="pq-kv">
+                  <span class="pq-kv-k">Checksums (c₁ / c₂ / forged c₃)</span>
+                  <strong class="pq-kv-v" id="wots-forge-csums">—</strong>
+                  <span class="pq-kv-sub">Single-sig forgery is impossible (increasing any msg nibble lowers csum)</span>
+                </div>
+                <div class="pq-kv pq-kv-wide">
+                  <span class="pq-kv-k">Digest Hex (msg₁ / msg₂ / forged target digest₃)</span>
+                  <code class="pq-hex-line" id="wots-forge-d1">d₁: —</code>
+                  <code class="pq-hex-line" id="wots-forge-d2">d₂: —</code>
+                  <code class="pq-hex-line" id="wots-forge-d3">d₃: —</code>
+                </div>
+              </div>
+            </div>
+
+            <details class="pq-details">
+              <summary>Inspect raw key material &amp; active digest details (public seed, PK digest, 67 digits)</summary>
+              <div class="pq-details-body">
+                <code class="pq-hex-line" id="wots-detail-pubseed">pub_seed: —</code>
+                <code class="pq-hex-line" id="wots-detail-pk">pk_digest: —</code>
+                <code class="pq-hex-line" id="wots-detail-msghash">msg_hash (SHA-256): —</code>
+                <code class="pq-hex-line" id="wots-detail-digits">digits (64 msg + 3 csum): —</code>
+              </div>
+            </details>
+
+            <aside class="pq-callout">
+              <div class="pq-callout-head">
+                <span class="pq-badge-award">Award 2027-001 · MCQR v1</span>
+                <a href="/contributors/awards/2027-001-alexis/">Read Award 2027-001 — Alexis (@hypothesis-next) →</a>
+              </div>
+              <p>
+                In adversarial review of PR <code>#703</code>, Alexis caught WOTS+ leaf reuse across runs and cross-registry leaf re-signing — turning fail-closed single-use latches (<code>WotsPlusSecretKey::sign_once</code>, volatile zeroization on drop) into the acceptance bar for PR <code>#714</code>. In Mastercoin's zero-consensus-fork recovery design, <strong><code>MCQR</code> v1</strong> packs a 38-byte <code>Type 200 AnyData</code> payload (<code>"MCQR"</code> 4 B magic + <code>0x01</code> version 1 B + scheme 1 B + 32 B <code>pq_root</code>) to pre-bind a holder's hash-only Merkle root on L1. L1 consensus enforcement of recovery claims remains parked (<code>NEVER_ACTIVATED_BLOCK</code>).
+              </p>
+            </aside>
+          </section>
+        </div>
+
+        <div class="pq-notes-grid">
+          <article class="pillar">
+            <span class="pillar-num">GATE 2 MATH</span>
+            <h3><code>mastercoin-pqsb/src/params.rs</code></h3>
+            <p>Mirrors <code>contrib/mastercoin/tools/pqsb_gate2_math.py</code> from first principles: <code>N=105</code>, <code>h=8</code>, <code>c=3</code> pins, exact secp256k1 order <code>q</code>, and honest <code>80–96</code>-bit in-flight bounds.</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar-num">PURE-HASH PQ</span>
+            <h3><code>mastercoin-wire/src/pq_hash.rs</code></h3>
+            <p>Byte-exact <code>WOTS+-SHA256</code> tweakable chain hashing (<code>w=16</code>, <code>n=32</code>, <code>len=67</code>) with bitmasks and domain separation so chain values cannot be transplanted across trees, leaves, or steps.</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar-num">EXPLORE NEXT</span>
+            <h3>Companion Mastercoin Labs</h3>
+            <p>Test <a href="/lab.html">Unified msc1 &amp; OP_RETURN packets</a>, simulate attacks in the <a href="/vault-sim.html">Vault Simulator</a>, or grab a 2-minute QA task on <a href="/swarm.html">Swarm Heartbeat</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark"><img src="/logo.svg" alt="Mastercoin emblem" width="30" height="30" /></span>
+          <span>Mastercoin</span>
+        </div>
+        <p class="footer-copy">
+          Open-source MIT software. Maintained fork of Omni Core on Bitcoin. Preserving historical Omni v0.12.0.1 consensus with DCO-governed open contributions.
+        </p>
+        <div class="footer-social"><a class="footer-social-link" href="https://github.com/mastercoin-MSC" target="_blank" rel="noopener noreferrer" aria-label="Mastercoin on GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a><a class="footer-social-link" href="https://discord.gg/MDj3gHpMA9" target="_blank" rel="noopener noreferrer" aria-label="Mastercoin Discord"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Protocol</h4>
+          <a href="https://github.com/mastercoin-MSC/mastercoin-core/blob/main/doc/mastercoin/README.md" target="_blank" rel="noopener">Documentation Map</a>
+          <a href="https://github.com/mastercoin-MSC/mastercoin-core/blob/main/doc/mastercoin/MASTERCOIN-SPEC.md" target="_blank" rel="noopener">v2 Specification</a>
+          <a href="https://github.com/mastercoin-MSC/mastercoin-core/blob/main/doc/mastercoin/REVIVAL-ROADMAP.md" target="_blank" rel="noopener">Revival Roadmap</a>
+          <a href="https://github.com/mastercoin-MSC/mastercoin-core/blob/main/doc/mastercoin/FEATURE-GATES.md" target="_blank" rel="noopener">Feature Gates</a>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <a href="https://wallet.mastercoin.org/">Web Wallet PWA</a>
+          <a href="https://signet.mastercoin.org/">Signet Verifier</a>
+          <a href="https://faucet.mastercoin.org/">Signet Faucet</a>
+          <a href="https://records-demo.mastercoin.org/">Record Vault Demo</a>
+        </div>
+        <div class="footer-col">
+          <h4>Developers &amp; Heritage</h4>
+          <a href="/updates/">Updates</a>
+          <a href="/contributors.html">Hall of Contributors</a>
+          <a href="/integrate.html">Integrate (5 min)</a>
+          <a href="https://github.com/mastercoin-MSC/mastercoin-core/issues/299" target="_blank" rel="noopener">Security Audit (#299)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/updates/theme.js?v=20270102c"></script>
+  <script src="/ux.js?v=20270102e"></script>
+  <script src="/pq-lab.js?v=20270102a" defer></script>
+</body>
+</html>

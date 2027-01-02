@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/logo-256.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20270102c" />
+  <link rel="stylesheet" href="/status-matrix.css" />
 </head>
 <body>
   <header class="nav-wrap">
@@ -93,6 +94,10 @@
           <a class="btn btn-primary" href="https://signet.mastercoin.org/">Open Signet Verifier</a>
           <a class="btn btn-ghost" href="https://faucet.mastercoin.org/">Open Signet Faucet</a>
           <button type="button" class="btn btn-ghost" id="st-refresh">Refresh</button>
+          <span class="status-auto-group">
+            <button type="button" class="btn btn-ghost status-auto-btn" id="st-auto-refresh" aria-pressed="false">Auto-refresh (30s): Off</button>
+            <span class="status-auto-countdown" id="st-auto-countdown" aria-live="off"></span>
+          </span>
           <a class="btn btn-ghost" href="https://signet-api.mastercoin.org/summary" target="_blank" rel="noopener">Raw JSON →</a>
         </div>
       </div>
@@ -133,6 +138,36 @@
           </div>
           <p class="footer-copy" id="ft-note">Querying <code>https://faucet.mastercoin.org/status</code>…</p>
         </div>
+
+        <div class="status-gauges" id="health-gauges" aria-label="Telemetry health gauges">
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <div>
+                <p class="gauge-kicker">faucet.mastercoin.org/status</p>
+                <h3>Faucet 24h Cap Utilization</h3>
+              </div>
+              <span class="status-gauge-state is-offline" id="gauge-faucet-state">Waiting</span>
+            </div>
+            <div class="gauge-canvas-wrap">
+              <canvas id="gauge-faucet-canvas" class="status-gauge-canvas" width="240" height="160" role="img" aria-label="Faucet 24h cap utilization gauge">Faucet 24h cap utilization gauge</canvas>
+            </div>
+            <p class="status-gauge-meta" id="gauge-faucet-meta">Waiting for faucet.mastercoin.org/status…</p>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <div>
+                <p class="gauge-kicker">signet-api.mastercoin.org/summary</p>
+                <h3>Shielded Pool Mode Split / Sync Lag</h3>
+              </div>
+              <span class="status-gauge-state is-offline" id="gauge-pool-state">Waiting</span>
+            </div>
+            <div class="gauge-canvas-wrap">
+              <canvas id="gauge-pool-canvas" class="status-gauge-canvas" width="240" height="160" role="img" aria-label="Shielded pool mode split and sync lag gauge">Shielded pool mode split and sync lag gauge</canvas>
+            </div>
+            <p class="status-gauge-meta" id="gauge-pool-meta">Waiting for signet-api.mastercoin.org/summary…</p>
+            <div class="status-gauge-legend" id="gauge-pool-legend"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -147,6 +182,86 @@
             <strong>Public Signet Verifier</strong>
             <a href="https://signet.mastercoin.org/">Open signet.mastercoin.org →</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="signet-inspector">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Read-Only Query · signet-api.mastercoin.org</p>
+          <h2>Signet txid &amp; address inspector</h2>
+          <p class="page-hero-lede">
+            Verify any public Signet transaction ID or address directly against the read-only verifier API. Input is strictly validated before any network request is sent.
+          </p>
+        </div>
+        <div class="inspector-shell">
+          <form id="inspector-form" class="inspector-form" novalidate>
+            <label for="inspector-input" class="sr-only">Signet txid or address</label>
+            <input type="text" id="inspector-input" class="inspector-input" placeholder="64-hex Signet txid or tb1q… / tb1p… / m… / n… / 2… address" autocomplete="off" spellcheck="false" maxlength="128" aria-describedby="inspector-hint inspector-error" />
+            <div class="inspector-actions">
+              <button type="submit" class="btn btn-primary" id="inspector-submit">Inspect</button>
+              <button type="button" class="btn btn-ghost" id="inspector-clear">Clear</button>
+            </div>
+          </form>
+          <p class="inspector-hint" id="inspector-hint">
+            Accepts 64-character hex txids or public Signet addresses (<code>tb1q…</code>, <code>tb1p…</code>, <code>m…</code>, <code>n…</code>, <code>2…</code>). Mainnet addresses and special characters are rejected locally.
+          </p>
+          <p class="inspector-error" id="inspector-error" role="alert" hidden></p>
+          <p class="inspector-status" id="inspector-status" aria-live="polite" hidden></p>
+          <div class="inspector-result" id="inspector-result" hidden>
+            <div class="inspector-result-head">
+              <div class="inspector-target-wrap">
+                <span class="fg-badge fg-badge-signet-on" id="inspector-kind">Result</span>
+                <code class="inspector-target" id="inspector-target"></code>
+              </div>
+              <a class="btn btn-ghost" id="inspector-verifier-link" href="https://signet.mastercoin.org/">Open in Signet Verifier →</a>
+            </div>
+            <dl class="inspector-kv" id="inspector-kv"></dl>
+            <p class="inspector-json-label">Raw API response</p>
+            <pre class="inspector-json" id="inspector-json"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="feature-gates">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Consensus Rules · doc/mastercoin/FEATURE-GATES.md</p>
+          <h2>35-gate consensus activation matrix</h2>
+          <p class="page-hero-lede">
+            Complete inventory of all 35 activation parameters from <code>src/omnicore/rules.h</code> and <code>rules.cpp</code>. <code>NEVER (INT_MAX)</code> denotes <code>NEVER_ACTIVATED_BLOCK</code>. Signet values reflect <code>CSigNetConsensusParams</code>.
+          </p>
+        </div>
+        <div class="fg-controls">
+          <div class="fg-pills" role="group" aria-label="Filter consensus feature gates">
+            <button type="button" class="fg-pill is-active" data-fg-filter="all" id="fg-filter-all" aria-pressed="true">All (35)</button>
+            <button type="button" class="fg-pill" data-fg-filter="mainnet-active" id="fg-filter-mainnet-active" aria-pressed="false">Mainnet Active (20)</button>
+            <button type="button" class="fg-pill" data-fg-filter="planned" id="fg-filter-planned" aria-pressed="false">Planned (NEVER_ACTIVATED_BLOCK) (13)</button>
+            <button type="button" class="fg-pill" data-fg-filter="signet-active" id="fg-filter-signet-active" aria-pressed="false">Signet Active (32)</button>
+          </div>
+          <div class="fg-search-wrap">
+            <label for="fg-search" class="sr-only">Search feature gates</label>
+            <input type="search" id="fg-search" class="fg-search" placeholder="Search gate, feature ID, status, or source…" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+        <p class="fg-count" id="fg-count" aria-live="polite">Showing 35 of 35 gates</p>
+        <div class="table-scroll">
+          <table class="data-table fg-table" id="fg-table">
+            <thead>
+              <tr>
+                <th>Gate</th>
+                <th>Feature ID</th>
+                <th>Mainnet</th>
+                <th>Testnet / Regtest</th>
+                <th>Signet</th>
+                <th>Status</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="fg-tbody"></tbody>
+          </table>
         </div>
       </div>
     </section>

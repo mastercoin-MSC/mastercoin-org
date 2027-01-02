@@ -16,16 +16,17 @@
 - [Live Heartbeat & QA Swarm](https://mastercoin.org/swarm.html): Live PR velocity, prioritized `2-min-qa` queue, 1-click AI agent QA prompts, isolated CLI checks, and Atom feeds
 - [Protocol Wire & msc1 Lab](https://mastercoin.org/lab.html): Browser-local BIP-350 `msc1`/`smsc1` Bech32m mutator, Class C `OP_RETURN` codec (83 B relay budget), and `highest-vout / skip-Exodus` router
 - [Vault Safety Attack Simulator](https://mastercoin.org/vault-sim.html): Interactive Phase 3 Reversible Sends & Rate-Limit simulator (spec-only today; `NEVER_ACTIVATED_BLOCK` on mainnet)
+- [Post-Quantum Security Lab](https://mastercoin.org/pq-lab.html): Interactive `PQSB-SegWit` Gate 2 security/policy simulator and live browser `WOTS+-SHA256` signer, verifier, and leaf-reuse exploit sandbox
 - [Docs & Specifications Hub](https://mastercoin.org/docs/): 27 rendered specifications and builder guides
 - [Updates Archive](https://mastercoin.org/updates/): PGP-signed engineering dispatches ([Atom feed](https://mastercoin.org/updates/feed.xml))
 - [Download v24.1.0rc1](https://mastercoin.org/download.html): Signed binaries, SHA-256 checksums, browser-local Web Crypto verifier
 - [Security & PGP Keys](https://mastercoin.org/security.html): Release key `5E2B CEFB ED00 B4FE 2F58  0628 11C9 6EA5 94D5 694D`, Updates/Awards key `1507 464E 0565 3535 9A5A  B43F 3A9B F5AC 2D33 12B6`, browser-local RFC 4880 Ed25519 + OTS verifier, [security.txt](https://mastercoin.org/.well-known/security.txt)
-- [Live Network Status](https://mastercoin.org/status.html): Signet node sync, shielded supply, and faucet balance
+- [Live Network Status](https://mastercoin.org/status.html): Signet node sync, shielded supply, faucet balance, filterable 35-gate consensus activation matrix, and inline Signet txid/address inspector
 - [Web Wallet (Signet Preview)](https://wallet.mastercoin.org/): Self-custodial WASM PWA with isolated mainnet lookup at `/lookup.html`
 - [Signet Verifier](https://signet.mastercoin.org/): Read-only explorer for Class C, QSB spends, and MCPT proofs ([API](https://signet-api.mastercoin.org/summary))
 - [Signet Faucet](https://faucet.mastercoin.org/): Free test sats for `tb1...` addresses and community refill instructions ([API](https://faucet.mastercoin.org/status))
 - [Record Vault Demo](https://records-demo.mastercoin.org/): Client-side encrypted attestations anchored via OpenTimestamps and Signet Class C
-- [Integrate in 5 Minutes](https://mastercoin.org/integrate.html): Omni RPCs, verified checkpoint, zero-dep Rust indexer
+- [Integrate in 5 Minutes](https://mastercoin.org/integrate.html): Interactive Omni RPC, `mastercoin-indexer`, `mastercoin-tx`, and Signet REST command builder with live Signet probe
 - [Contribute](https://mastercoin.org/contribute.html): Testing, code/consensus review, audits, and sponsorship
 - [Hall of Contributors](https://mastercoin.org/contributors.html): Historical & revival contributors and primary-source archive
 
